@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bvweerd.github.io/sitemap.xml
+Sitemap: https://bvweerd.github.io/Buildplans/sitemap.xml
+Sitemap: https://bvweerd.github.io/moestuin_planner/sitemap.xml
+Sitemap: https://bvweerd.github.io/timber_frame_construction/sitemap.xml
+Sitemap: https://bvweerd.github.io/home_electrical_plans/sitemap.xml
+Sitemap: https://bvweerd.github.io/battery_controller/sitemap.xml
+Sitemap: https://bvweerd.github.io/heating_curve_optimizer/sitemap.xml

@@ -1,0 +1,28 @@
+/* The folding rule (yellow) runs through the page; every tile has the colour of its subject. */
+@font-face { font-family: Bricolage; src: url(fonts/bricolage.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+:root { color-scheme: light dark; --bg: #eceeea; --ink: #131715; --soft: #4b5450; --rule: #ffd21f; --green: #1d4a35; --blue: #0b4f94; --pad: clamp(18px, 4vw, 56px); --r: 22px; }
+@media (prefers-color-scheme: dark) { :root { --bg: #131715; --ink: #f1f3ee; --soft: #b3bcb7; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 Bricolage, system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; } a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+header, footer, .hero, section { padding-inline: var(--pad); }
+header div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; padding-block: 20px; } header div > b { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+nav { display: flex; gap: 18px; font-size: 16px; } nav a { text-decoration: none; } nav a:hover { text-decoration: underline; } nav b { font-weight: 700; border-bottom: 3px solid var(--rule); }
+.hero { padding-block: clamp(36px, 7vw, 96px) clamp(32px, 5vw, 64px); }
+h1 { margin: 0; font-size: clamp(46px, 11.2vw, 176px); font-weight: 800; line-height: .9; letter-spacing: -.035em; } h1 span { display: block; } h1 span + span { padding-left: .9em; }
+.lead { margin: clamp(26px, 4vw, 52px) 0 0; font-size: clamp(19px, 1.8vw, 25px); line-height: 1.4; max-width: 40em; text-wrap: pretty; }
+.ruler { display: flex; overflow: hidden; height: 62px; color: #131715; background: repeating-linear-gradient(90deg, #131715 0 1.5px, transparent 1.5px 9px) 0 0 / 90px 16px repeat-x, repeating-linear-gradient(90deg, #131715 0 1.5px, transparent 1.5px 45px) 0 0 / 90px 25px repeat-x, repeating-linear-gradient(90deg, #131715 0 2px, transparent 2px 90px) 0 0 / 90px 36px repeat-x, var(--rule); }
+.ruler span { flex: 0 0 90px; padding: 30px 7px 0 0; text-align: right; font-weight: 700; font-size: 19px; line-height: 1; }
+section { padding-block: clamp(36px, 5vw, 72px); } h2 { margin: 0 0 24px; font-size: clamp(28px, 3.4vw, 46px); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+ul { list-style: none; margin: 0; padding: 0; } h3 { margin: 0; font-size: clamp(25px, 2.3vw, 34px); font-weight: 700; line-height: 1.08; letter-spacing: -.025em; } li p { margin: 8px 0 0; max-width: 46ch; }
+li { position: relative; } h3 a { text-decoration: none; } h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--r); } li:hover h3 a { text-decoration: underline; } h3 a:focus-visible { outline: 0; } h3 a:focus-visible::after { outline: 4px solid var(--ink); outline-offset: 3px; }
+.tiles ul { display: grid; gap: 18px; grid-template-columns: repeat(12, 1fr); } .tiles li { grid-column: span 5; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r); }
+.tiles .plans, .tiles .electrical { grid-column: span 7; }
+.tiles .text { padding: 20px 24px 26px; } .pic { flex: 1; overflow: hidden; min-height: clamp(200px, 27vw, 400px); position: relative; } .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); } li:hover .pic img { transform: scale(1.04); }
+.plans { background: var(--rule); color: #131715; } .plans img { mix-blend-mode: multiply; filter: brightness(1.1); }
+.garden { background: #cfe3b4; color: #17301f; } .house { background: var(--green); color: #fff; } .electrical { background: #cfdcf5; color: #14223c; } .electrical img { mix-blend-mode: multiply; object-fit: contain !important; padding: 18px 18px 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; } .ha { background: #1f2623; color: #f1f3ee; } .swedish { background: var(--blue); color: #fff; } .swedish h2 { color: var(--rule); }
+.pair li { border-top: 2px solid currentColor; padding: 18px 0 26px; } .pair h3 a:focus-visible::after { outline-color: var(--rule); }
+footer { display: flex; flex-wrap: wrap; gap: 6px 40px; padding-block: 34px 44px; } footer p { margin: 0; } footer a { white-space: nowrap; }
+@media (max-width: 760px) { .tiles .plans, .tiles .electrical, .tiles li { grid-column: 1 / -1; } .pair { grid-template-columns: 1fr; } h1 { font-size: 14.2vw; } h1 span + span { padding-left: 0; } .pic { min-height: 56vw; } }
+@media (prefers-reduced-motion: reduce) { .pic img { transition: none; } li:hover .pic img { transform: none; } }
