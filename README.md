@@ -8,3 +8,4 @@ Google takes the site name and the icon in search results from this page, also f
 - `google1a86fbb5cdfc537b.html` proves to Google Search Console who owns the site.
 - Never add a folder with the name of another repository that has a site (such as `Buildplans/`).
 - The letter is Bricolage Grotesque (SIL Open Font License, `fonts/LICENSE`); the pictures in `img/` are cut from the previews of the sites.
+- `img/house.webp`, `frame.webp` and `drawing.webp` are one house of timber_frame_construction (template `storeyhalf`) from the same camera: take new ones of all three together. `phone-*.webp`: its carport in augmented reality, with a drawn background.
