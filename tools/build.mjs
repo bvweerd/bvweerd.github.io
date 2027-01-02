@@ -20,7 +20,7 @@ const LEAD = ['Free planners for house, garden and workshop. I make them for my 
   'Gratis planerare för hus, trädgård och snickeri. Jag gör dem för mina egna projekt, och du får gärna använda dem. I webbläsaren, utan konto och utan reklam.'];
 /** translated: the site has a nl/ and sv/ page; only: languages in which it is shown. */
 const GROUPS = [
-  { look: 'tiles', title: ['Garden and electrics', 'Tuin en elektra', 'Trädgård och el'], sites: [
+  { look: 'tiles', title: ['Planners', 'Planners', 'Planerare'], sites: [
     { at: 'Buildplans/', translated: true, look: 'plans', img: 'Buildplans/gallery/img/picnicTable.jpg', name: ['Building plans', 'Bouwtekeningen', 'Byggritningar'],
       text: ['Garden furniture, sheds, greenhouses and indoor furniture in your own size, with drawings, a cut list and a shopping list.', 'Tuinmeubels, schuren, kassen en meubels op jouw maat, met tekeningen, zaaglijst en boodschappenlijst.', 'Trädgårdsmöbler, förråd, växthus och möbler i egna mått, med ritningar, kaplista och inköpslista.'] },
     { at: 'moestuin_planner/', translated: true, look: 'garden', img: 'img/garden.jpg', name: ['Kitchen garden planner', 'Moestuinplanner', 'Köksträdgårdsplanerare'],
@@ -44,6 +44,7 @@ const GROUPS = [
 /** The hero: one house of the timber frame planner in three stages, seen from the same spot. */
 const STAGES = [['Finished', 'Af', 'Färdigt'], ['Frame', 'Houtskelet', 'Stomme'], ['Drawing', 'Tekening', 'Ritning']];
 const SLIDE = ['Slide the ruler: from drawing to house', 'Schuif de duimstok: van tekening naar huis', 'Dra tumstocken: från ritning till hus'];
+const PLANT = ['Plan your garden', 'Plan je moestuin', 'Planera din odling'], WIRE = ['Draw your wiring', 'Teken je installatie', 'Rita din elinstallation'];
 const START = ['Design your house', 'Ontwerp je huis', 'Rita ditt hus'];
 /** Some of the designs in Buildplans, by their id there. */
 const DESIGNS = [['greenhouse', 'Greenhouse', 'Kas', 'Växthus'], ['bunkBed', 'Bunk bed', 'Stapelbed', 'Våningssäng'], ['treeHouse', 'Tree house', 'Boomhut', 'Trädkoja'], ['gardenBench', 'Garden bench', 'Tuinbank', 'Trädgårdsbänk'],
@@ -94,7 +95,7 @@ ${data ? `<script type="application/ld+json">${JSON.stringify(data)}</script>\n`
 ${stage}
 <section class="timber">${intro(house, `${up}${house.at}app/?lang=${lang}`, START)}</section>
 ${plans}
-${group({ ...GROUPS[0], sites: [garden, electrical] })}
+${[[garden, PLANT], [electrical, WIRE]].map(([s, text]) => `<section class="one ${s.look}">${intro(s, `${up}${s.at}app/?lang=${lang}`, text)}<img src="${up}${s.img}" alt="" width="760" height="560" loading="lazy"></section>`).join('\n')}
 ${ar}
 ${facts}
 <div class="pair">${GROUPS.slice(1).map(group).join('\n')}</div>
