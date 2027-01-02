@@ -20,12 +20,12 @@ const LEAD = ['Free planners for house, garden and workshop. I make them for my 
   'Gratis planerare för hus, trädgård och snickeri. Jag gör dem för mina egna projekt, och du får gärna använda dem. I webbläsaren, utan konto och utan reklam.'];
 /** translated: the site has a nl/ and sv/ page; only: languages in which it is shown. */
 const GROUPS = [
-  { look: 'tiles', title: ['Design and plan', 'Ontwerpen en plannen', 'Rita och planera'], sites: [
+  { look: 'tiles', title: ['Garden and electrics', 'Tuin en elektra', 'Trädgård och el'], sites: [
     { at: 'Buildplans/', translated: true, look: 'plans', img: 'Buildplans/gallery/img/picnicTable.jpg', name: ['Building plans', 'Bouwtekeningen', 'Byggritningar'],
       text: ['Garden furniture, sheds, greenhouses and indoor furniture in your own size, with drawings, a cut list and a shopping list.', 'Tuinmeubels, schuren, kassen en meubels op jouw maat, met tekeningen, zaaglijst en boodschappenlijst.', 'Trädgårdsmöbler, förråd, växthus och möbler i egna mått, med ritningar, kaplista och inköpslista.'] },
     { at: 'moestuin_planner/', translated: true, look: 'garden', img: 'img/garden.jpg', name: ['Kitchen garden planner', 'Moestuinplanner', 'Köksträdgårdsplanerare'],
       text: ['Draw your beds, choose crops and see when to sow and harvest, with crop rotation.', 'Teken je bedden, kies gewassen en zie wanneer je zaait en oogst, met vruchtwisseling.', 'Rita bäddarna, välj grödor och se när du ska så och skörda, med växtföljd.'] },
-    { at: 'timber_frame_construction/', translated: true, look: 'house', img: 'timber_frame_construction/gallery/lgable.jpg', name: ['Timber frame house', 'Huis van houtskeletbouw', 'Hus med regelstomme'],
+    { at: 'timber_frame_construction/', translated: true, look: 'house', name: ['Timber frame house', 'Huis van houtskeletbouw', 'Hus med regelstomme'],
       text: ['From floor plan to framing, drawings and cut list, the Swedish way.', 'Van plattegrond naar houtskelet, tekeningen en zaaglijst, op de Zweedse manier.', 'Från planritning till stomme, ritningar och kaplista, på svenskt vis.'] },
     { at: 'home_electrical_plans/', translated: true, look: 'electrical', img: 'img/electrical.png', name: ['Electrical planner', 'Elektraplanner', 'Elplanerare'],
       text: ['Outlets, circuits, consumer unit and drawings for a Swedish house, to discuss with your electrician.', 'Stopcontacten, groepen, groepenkast en tekeningen voor een huis in Zweden, om met je elektricien te bespreken.', 'Uttag, grupper, elcentral och ritningar för huset, att gå igenom med elektrikern.'] }] },
@@ -44,7 +44,7 @@ const GROUPS = [
 /** The hero: one house of the timber frame planner in three stages, seen from the same spot. */
 const STAGES = [['Finished', 'Af', 'Färdigt'], ['Frame', 'Houtskelet', 'Stomme'], ['Drawing', 'Tekening', 'Ritning']];
 const SLIDE = ['Slide the ruler: from drawing to house', 'Schuif de duimstok: van tekening naar huis', 'Dra tumstocken: från ritning till hus'];
-const CREDIT = ['A house from the timber frame planner: 1,313 parts, all drawn and counted.', 'Een huis uit de houtskeletplanner: 1313 onderdelen, allemaal getekend en geteld.', 'Ett hus ur stomplaneraren: 1 313 delar, alla ritade och räknade.'];
+const START = ['Design your house', 'Ontwerp je huis', 'Rita ditt hus'];
 /** Some of the designs in Buildplans, by their id there. */
 const DESIGNS = [['greenhouse', 'Greenhouse', 'Kas', 'Växthus'], ['bunkBed', 'Bunk bed', 'Stapelbed', 'Våningssäng'], ['treeHouse', 'Tree house', 'Boomhut', 'Trädkoja'], ['gardenBench', 'Garden bench', 'Tuinbank', 'Trädgårdsbänk'],
   ['henHouse', 'Chicken coop', 'Kippenhok', 'Hönshus'], ['saunaHouse', 'Sauna', 'Sauna', 'Bastu'], ['picnicTable', 'Picnic table', 'Picknicktafel', 'Picknickbord'], ['libraryWall', 'Library wall', 'Boekenwand', 'Bokvägg']];
@@ -72,9 +72,10 @@ const page = (lang) => {
   const mm = (n) => n.toLocaleString(lang === 'en' ? 'en-GB' : lang === 'nl' ? 'nl-NL' : 'sv-SE');
   const sizes = `<svg viewBox="0 0 1000 667" aria-hidden="true"><path d="M118 520 656 677M109 512l18 16M647 669l18 16M694 668 860 507M685 659l18 18M851 498l18 18"/><text x="372" y="626" transform="rotate(16.3 372 626)">${mm(11400)}</text><text x="802" y="614" transform="rotate(-44 802 614)">${mm(7200)}</text></svg>`;
   const stage = `<div class="stage">${['drawing', 'frame', 'house'].map((k, n) => `<div class="${k}"><div><img src="${up}img/${k}.webp" alt="" width="1800" height="1200"${k === 'house' ? ' fetchpriority="high"' : ''}>${k === 'drawing' ? sizes : ''}</div><b>${L(STAGES[2 - n])}</b></div>`).join('')}<i></i>${ruler}<input type="range" min="0" max="100" step="1" value="58" aria-label="${L(SLIDE)}"></div>
-<p class="credit"><b>${L(SLIDE)}.</b> ${L(CREDIT)}</p>`;
-  const first = GROUPS[0].sites[0], more = `${up}${first.at}gallery/`;
-  const plans = `<section class="plans"><div class="intro"><h2><a href="${up}${first.at}${homeOf(lang)}">${L(first.name)}</a></h2><p>${L(first.text)}</p><a class="go" href="${more}">${L(MORE)}</a></div><ul>${DESIGNS.map(([id, ...name]) => `<li><img src="${up}${first.at}gallery/img/${id}.jpg" alt="" width="760" height="507" loading="lazy"><a href="${up}${first.at}configurator/?lang=${lang}#${id}">${L(name)}</a></li>`).join('')}</ul></section>`;
+`;
+  const [first, garden, house, electrical] = GROUPS[0].sites, more = `${up}${first.at}gallery/`;
+  const intro = (s, to, text) => `<div class="intro"><h2><a href="${up}${s.at}${homeOf(lang)}">${L(s.name)}</a></h2><p>${L(s.text)}</p><a class="go" href="${to}">${L(text)}</a></div>`;
+  const plans = `<section class="plans">${intro(first, more, MORE)}<ul>${DESIGNS.map(([id, ...name]) => `<li><img src="${up}${first.at}gallery/img/${id}.jpg" alt="" width="760" height="507" loading="lazy"><a href="${up}${first.at}configurator/?lang=${lang}#${id}">${L(name)}</a></li>`).join('')}</ul></section>`;
   const ar = `<section class="ar"><div><h2>${L(AR.title)}</h2><p>${L(AR.text)}</p><p class="small">${L(AR.note)}</p></div><div class="phone"><img src="${up}img/phone-${lang}.webp" alt="" width="585" height="1170" loading="lazy"></div></section>`;
   const facts = `<section class="facts"><ul>${FACTS.map(([a, b]) => `<li><h3>${L(a)}</h3><p>${L(b)}</p></li>`).join('')}</ul></section>`;
   return `<!DOCTYPE html>
@@ -91,8 +92,9 @@ ${data ? `<script type="application/ld+json">${JSON.stringify(data)}</script>\n`
 <header><div><b>${NAME}</b><nav aria-label="${['Language', 'Taal', 'Språk'][i]}">${CODES.map((c) => (c === lang ? `<b aria-current="page">${NAMES[c]}</b>` : `<a href="${up}${homeOf(c) || './'}" hreflang="${c}" lang="${c}">${NAMES[c]}</a>`)).join('')}</nav></div></header>
 <main><div class="hero"><h1>${HEAD[i].map((x) => `<span>${esc(x)}</span>`).join(' ')}</h1><p class="lead">${L(LEAD)}</p></div>
 ${stage}
+<section class="timber">${intro(house, `${up}${house.at}app/?lang=${lang}`, START)}</section>
 ${plans}
-${group({ ...GROUPS[0], sites: GROUPS[0].sites.slice(1) })}
+${group({ ...GROUPS[0], sites: [garden, electrical] })}
 ${ar}
 ${facts}
 <div class="pair">${GROUPS.slice(1).map(group).join('\n')}</div>
